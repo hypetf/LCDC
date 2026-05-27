@@ -18,15 +18,21 @@
   <!-- ═══ NAV ═══ -->
   <nav id="mainNav">
     <a href="#" class="nav-logo">LCDC</a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="navLinks">
       <li><a href="#story">Our Story</a></li>
       <li><a href="#menu">The Menu</a></li>
       <li><a href="#visit">Visit</a></li>
       <li><a href="#social">Gallery</a></li>
+      <li class="mobile-nav-cta"><a href="tel:+17187377656" class="nav-cta">Reserve a Table</a></li>
     </ul>
     <div class="nav-actions">
       <a href="tel:+17187377656" class="nav-cta">Reserve a Table</a>
     </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </nav>
 
   <!-- ═══ HERO ═══ -->
@@ -66,7 +72,7 @@
   <!-- ═══ STORY ═══ -->
   <section class="story-section" id="story">
     <div class="story-left reveal">
-      <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=900&q=85" alt="Chef Eva Volmar at La Cachette du Coin" loading="lazy">
+      <img src="https://i0.wp.com/haitiantimes.com/wp-content/uploads/2026/05/260514EVAV_01_409-scaled.jpg" alt="Chef Eva Volmar at La Cachette du Coin" loading="lazy">
       <span class="story-img-label">Eva Volmar — Founder & Chef</span>
     </div>
     <div class="story-right">
@@ -326,12 +332,12 @@
         <p class="footer-col-title">Follow</p>
         <ul>
           <li><a href="https://instagram.com/lcdc_restaurant" target="_blank">Instagram</a></li>
-          <li><a href="https://facebook.com" target="_blank">Facebook</a></li>
+          <li><a href="https://www.facebook.com/p/La-Cachette-du-Coin-Restaurant-61579399257033/" target="_blank">Facebook</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-copy">© 2025 La Cachette du Coin. All rights reserved.</p>
+      <p class="footer-copy">© 2026 La Cachette du Coin. All rights reserved.</p>
       <div class="footer-ornament">
         <div class="footer-ornament-line"></div>
         <div class="footer-ornament-diamond"></div>
@@ -342,7 +348,7 @@
   </footer>
 
   <script>
-    // ── Custom Cursor
+    // ── Custom Cursor (Only active on pointer devices, controlled by CSS as well)
     const cursor = document.getElementById('cursor');
     const ring   = document.getElementById('cursorRing');
     let mx = 0, my = 0, rx = 0, ry = 0;
@@ -363,6 +369,24 @@
     document.querySelectorAll('a, button').forEach(el => {
       el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); ring.classList.add('hover'); });
       el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); ring.classList.remove('hover'); });
+    });
+
+    // ── Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav    = document.getElementById('mainNav');
+    const navLinks   = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      mainNav.classList.toggle('menu-open');
+      document.body.classList.toggle('no-scroll');
+    });
+
+    // Close menu when a navigation link is clicked
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('menu-open');
+        document.body.classList.remove('no-scroll');
+      });
     });
 
     // ── Nav scroll state
